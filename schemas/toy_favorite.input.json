@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "数字 Toy ID"
+    },
+    "on": {
+      "type": "boolean",
+      "description": "true 收藏，false 取消"
+    }
+  },
+  "additionalProperties": false
+}

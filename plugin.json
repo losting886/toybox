@@ -1,0 +1,176 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jieapi/AiCode/main/plugins/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "losting886.toybox",
+  "name": {
+    "default": "ToyBox · B站 Toy 乐园",
+    "zh-CN": "Toy 乐园 · 流光扩展"
+  },
+  "version": "1.0.1",
+  "publisher": "losting886",
+  "repository": "https://github.com/losting886/toybox",
+  "description": {
+    "default": "Bilibili Toy arcade and ShortFlow extension: hot recommendations, weekly picks, categories, search, native in-page Toy sandbox with landscape mode, cover-palette Aurora UI, local saves, official unlock helper, offline packs, and AI tools.",
+    "zh-CN": "B 站 Toy 互动作品乐园，也是流光视频的可扩展库插件：安装后在流光底部自动新增「Toy」导航栏，也可独立使用。内置热门推荐、分类广场、每周必玩与往期、搜索、详情与真实评论、无 iframe 原生 Toy 沙箱运行（横屏旋转、图片同源化、本地持久存档与排行榜桥、桌面 UA 切换）、官方解锁助手（真实状态查询与一键官方互动复检）、公开离线包与 GitHub 开源源码下载、Aurora 极光主题、159 项真实功能与 12 个 AI 工具。尊重创作者规则：不解密受限作品、不伪造三连解锁。"
+  },
+  "license": "MIT",
+  "icon": "icons/icon.png",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "dist/main.js",
+    "resident": true
+  },
+  "configPage": "dist/pages/config.html",
+  "contributes": {
+    "uiEntries": [
+      {
+        "id": "panel",
+        "title": {
+          "default": "ToyBox",
+          "zh-CN": "Toy 乐园"
+        },
+        "slot": "drawer.footer",
+        "page": "dist/pages/panel.html",
+        "icon": "gamepad"
+      }
+    ],
+    "tools": [
+      {
+        "id": "toy_search",
+        "title": "按关键词搜索 B 站 Toy 互动作品",
+        "description": {
+          "default": "Search Bilibili Toy interactive works by keyword.",
+          "zh-CN": "按关键词搜索 B 站 Toy 互动作品（小游戏、测试、工具等）。"
+        },
+        "inputSchema": "schemas/toy_search.input.json",
+        "handler": "tools.toySearch"
+      },
+      {
+        "id": "toy_recommend",
+        "title": "推荐热门、每日精选、每周必玩或指定分类的 B 站 Toy。",
+        "description": {
+          "default": "Recommend hot, daily, weekly or category Bilibili Toy works.",
+          "zh-CN": "推荐热门、每日精选、每周必玩或指定分类的 B 站 Toy。"
+        },
+        "inputSchema": "schemas/toy_recommend.input.json",
+        "handler": "tools.toyRecommend"
+      },
+      {
+        "id": "toy_detail",
+        "title": "查询指定 Toy 作品的详情、统计、作者、可见性与链接。",
+        "description": {
+          "default": "Get Toy details including stats, author, visibility and play URL.",
+          "zh-CN": "查询指定 Toy 作品的详情、统计、作者、可见性与链接。"
+        },
+        "inputSchema": "schemas/toy_detail.input.json",
+        "handler": "tools.toyDetail"
+      },
+      {
+        "id": "toy_comments",
+        "title": "读取指定 Toy 作品的评论区列表。",
+        "description": {
+          "default": "Read comments of a Bilibili Toy work.",
+          "zh-CN": "读取指定 Toy 作品的评论区列表。"
+        },
+        "inputSchema": "schemas/toy_comments.input.json",
+        "handler": "tools.toyComments"
+      },
+      {
+        "id": "toy_like",
+        "title": "为指定 Toy 点赞或取消点赞",
+        "description": {
+          "default": "Like or cancel like a Toy on Bilibili (requires login).",
+          "zh-CN": "为指定 Toy 点赞或取消点赞（需用户已登录 B 站）。"
+        },
+        "inputSchema": "schemas/toy_like.input.json",
+        "handler": "tools.toyLike"
+      },
+      {
+        "id": "toy_favorite",
+        "title": "收藏或取消收藏指定 Toy",
+        "description": {
+          "default": "Favorite or unfavorite a Toy on Bilibili (requires login).",
+          "zh-CN": "收藏或取消收藏指定 Toy（需登录，不会伪造收藏成功）。"
+        },
+        "inputSchema": "schemas/toy_favorite.input.json",
+        "handler": "tools.toyFavorite"
+      },
+      {
+        "id": "toy_related_videos",
+        "title": "获取与指定 Toy 关联或绑定的 B 站视频列表",
+        "description": {
+          "default": "Get related Bilibili videos bound to a Toy.",
+          "zh-CN": "获取与指定 Toy 关联或绑定的 B 站视频列表（BV 号、标题、播放量）。"
+        },
+        "inputSchema": "schemas/toy_related_videos.input.json",
+        "handler": "tools.toyRelatedVideos"
+      },
+      {
+        "id": "toy_author_toys",
+        "title": "列出某位 UP 主发布的全部 Toy 作品。",
+        "description": {
+          "default": "List Toy works created by a specific UP owner.",
+          "zh-CN": "列出某位 UP 主发布的全部 Toy 作品。"
+        },
+        "inputSchema": "schemas/toy_author_toys.input.json",
+        "handler": "tools.toyAuthorToys"
+      },
+      {
+        "id": "toy_library",
+        "title": "查询用户收藏的 Toy、游玩历史或我发布的作品。",
+        "description": {
+          "default": "Query user Toy favorites, history or created works.",
+          "zh-CN": "查询用户收藏的 Toy、游玩历史或我发布的作品。"
+        },
+        "inputSchema": "schemas/toy_library.input.json",
+        "handler": "tools.toyLibrary"
+      },
+      {
+        "id": "toy_open_link",
+        "title": "获取作品官方网页链接，供用户在浏览器或 B 站打开游玩。",
+        "description": {
+          "default": "Get official URL to open a Toy in browser or Bilibili app.",
+          "zh-CN": "获取作品官方网页链接，供用户在浏览器或 B 站打开游玩。"
+        },
+        "inputSchema": "schemas/toy_open_link.input.json",
+        "handler": "tools.toyOpenLink"
+      },
+      {
+        "id": "toy_unlock_status",
+        "title": "查询当前账号对指定 Toy 的真实点赞、收藏、关注状态",
+        "description": {
+          "default": "Read real follow/like/favorite status for a Toy without bypassing checks.",
+          "zh-CN": "查询当前账号对指定 Toy 的真实点赞、收藏、关注状态（只读，不绕过）。"
+        },
+        "inputSchema": "schemas/toy_unlock_status.input.json",
+        "handler": "tools.toyUnlockStatus"
+      },
+      {
+        "id": "toy_login_status",
+        "title": "查询当前 ToyBox 的 B 站登录状态与昵称 UID。",
+        "description": {
+          "default": "Check Bilibili account login status for ToyBox.",
+          "zh-CN": "查询当前 ToyBox 的 B 站登录状态与昵称 UID。"
+        },
+        "inputSchema": "schemas/toy_login_status.input.json",
+        "handler": "tools.toyLoginStatus"
+      }
+    ],
+    "skills": [
+      {
+        "id": "toybox",
+        "file": "skills/toybox/SKILL.md"
+      }
+    ],
+    "hooks": [
+      {
+        "id": "toybox-boot",
+        "event": "app.started",
+        "handler": "hooks.boot"
+      }
+    ]
+  }
+}

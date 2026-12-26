@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Toy 乐园 · B站互动作品</title>
+  <link rel="stylesheet" href="/__aicode/theme.css">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d17; }
+    #app { position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; }
+    @media (prefers-color-scheme: light) { html, body { background: #f5f6fb; } }
+    #toybox-boot { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: system-ui, -apple-system, "PingFang SC", sans-serif; color: #f4f5ff; background: radial-gradient(100% 70% at 20% 0%, #232a5c 0%, #0b0d17 65%); transition: opacity .3s ease; }
+    html[data-boot='done'] #toybox-boot { opacity: 0; pointer-events: none; }
+    .tb-b-logo { width: 78px; height: 78px; border-radius: 24px; background: linear-gradient(135deg,#5b6cf9,#8b5cf6,#ff8a5b); display: flex; align-items: center; justify-content: center; box-shadow: 0 16px 40px rgba(91,108,249,.35); animation: tbBootPulse 1.8s ease-in-out infinite; }
+    .tb-b-title { margin-top: 18px; font-size: 19px; font-weight: 800; }
+    .tb-b-msg { margin-top: 8px; font-size: 12px; opacity: .65; padding: 0 26px; text-align: center; }
+    #toybox-boot-error { display: none; max-width: 320px; max-height: 160px; overflow: auto; margin: 12px 0; padding: 10px; border-radius: 10px; background: rgba(255,255,255,.08); font-size: 11px; white-space: pre-wrap; }
+    html[data-boot='error'] #toybox-boot-error { display: block; }
+    .tb-b-btn { margin-top: 14px; height: 40px; padding: 0 22px; border-radius: 999px; border: 0; background: linear-gradient(135deg,#5b6cf9,#8b5cf6); color: #fff; font-weight: 700; font-size: 14px; display: none; }
+    html[data-boot='error'] .tb-b-btn { display: block; }
+    @keyframes tbBootPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  </style>
+  <script type="module" crossorigin src="./assets/panel-D9wfZ3_w.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style-BMXoSAGn.css">
+</head>
+<body>
+  <div id="toybox-boot" role="status">
+    <div class="tb-b-logo">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7h11a4.5 4.5 0 0 1 4.4 5.4l-.9 4.2a2.6 2.6 0 0 1-4.4 1.3L15 16.5H9l-1.6 1.4a2.6 2.6 0 0 1-4.4-1.3l-.9-4.2A4.5 4.5 0 0 1 6.5 7z"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/></svg>
+    </div>
+    <div class="tb-b-title">Toy 乐园</div>
+    <div class="tb-b-msg" id="toybox-boot-msg">正在启动 B 站互动作品引擎…</div>
+    <pre id="toybox-boot-error"></pre>
+    <button class="tb-b-btn" onclick="location.reload()">重试加载</button>
+  </div>
+  <div id="app"></div>
+  <script src="/__aicode/aicode.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "数字 Toy ID"
+    },
+    "url": {
+      "type": "string",
+      "description": "作品链接 https://www.bilibili.com/toy/<slug>/index.html"
+    }
+  },
+  "additionalProperties": false
+}

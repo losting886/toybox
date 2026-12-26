@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "数字 Toy ID"
+    }
+  },
+  "additionalProperties": false
+}

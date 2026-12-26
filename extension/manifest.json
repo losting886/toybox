@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "losting886.toybox",
+  "name": "Toy 乐园",
+  "target": "losting886.shortflow",
+  "version": "1.0.1",
+  "apiVersion": 1,
+  "nav": {
+    "label": "Toy",
+    "title": "Toy 乐园",
+    "icon": "gamepad",
+    "placement": "afterHot"
+  },
+  "entry": "dist/extension/toybox-ui.js",
+  "backend": "dist/extension/toybox-backend.cjs",
+  "globalName": "ToyBoxExtension"
+}

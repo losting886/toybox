@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "tab": {
+      "type": "string",
+      "enum": [
+        "favorite",
+        "history",
+        "created"
+      ],
+      "description": "查询类型，默认 favorite"
+    },
+    "page": {
+      "type": "integer",
+      "description": "页码"
+    }
+  },
+  "additionalProperties": false
+}

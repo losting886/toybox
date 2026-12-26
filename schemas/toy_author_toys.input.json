@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "required": [
+    "mid"
+  ],
+  "properties": {
+    "mid": {
+      "type": "integer",
+      "description": "UP 主 mid"
+    },
+    "page": {
+      "type": "integer",
+      "description": "页码"
+    }
+  },
+  "additionalProperties": false
+}
